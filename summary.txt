@@ -1,0 +1,22 @@
+
+    System Performance Summary
+    Generated: 2025-12-22 13:29:48
+    =====================================
+
+    Total Records: 606
+    
+    CPU Metrics:
+    - Average CPU Usage: 58.47%
+    - Maximum CPU Usage: 95.50%
+    
+    Memory Metrics:
+    - Average Memory Usage: 65.89%
+    - Maximum Memory Usage: 90.20%
+
+    Disk Metrics:
+    - Average Disk Usage: 75.85%
+    - Maximum Disk Usage: 95.10%
+    
+    Alert History:
+    - Total Alerts Logged: 139
+    

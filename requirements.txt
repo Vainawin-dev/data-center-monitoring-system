@@ -1,0 +1,9 @@
+streamlit
+pandas
+plotly
+psutil
+datetime
+fpdf
+colorama
+os
+platform

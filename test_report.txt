@@ -1,0 +1,15 @@
+🔍 Running Full System Test...
+✅ Database file found.
+✅ Loaded 606 records from system_logs.
+✅ Column check passed.
+✅ No missing values detected.
+✅ All system metrics within valid range (0–100).
+
+===== Test Summary =====
+Total Records: 606
+Total Missing Values: 0
+Invalid CPU Records: 0
+Invalid Memory Records: 0
+Invalid Disk Records: 0
+
+🟢 System validation complete. All checks passed.
