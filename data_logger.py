@@ -25,12 +25,11 @@ def get_system_info():
     return (timestamp, cpu, memory, disk, ping_status, ping_time)
 
 def get_simulated_system_info(i, total_points):
-    """สร้างข้อมูลจำลองที่มีค่าสูงต่ำสลับเปลี่ยนกัน"""
+    """Generate simulated metrics that rise and fall over time."""
     # Create data for the past 48 hours (288 data points, every 10 minutes).
     timestamp = (datetime.now() - timedelta(minutes=i*10)).strftime('%Y-%m-%d %H:%M:%S')
     
-    # Create alternating high and low values ​​using a sine wave to make it look natural.
-    import math
+    # Create alternating high and low values using a sine wave to make it look natural.
     # The base value is approximately 50-60%.
     cpu_base = 55
     mem_base = 65

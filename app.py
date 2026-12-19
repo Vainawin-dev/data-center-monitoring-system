@@ -125,24 +125,20 @@ def show_login():
     password = st.text_input("Password", type="password")
     
     if st.button("Login"):
-        # Check if the username ends with "-admin".
-        if not username.endswith("-admin"):
-            st.error("❌ The username must always have -admin at the end.")
-        # If so, please check if the username is correct.
-        elif username != "BiAn-admin":
-            st.error("❌ Incorrect username. Please enter again.")
+        # Credentials come from environment variables (see README), never from the source code.
+        expected_user = os.environ.get("DCM_USERNAME", "admin")
+        expected_password = os.environ.get("DCM_PASSWORD")
+        if not expected_password:
+            st.error("No password is configured. Set the DCM_PASSWORD environment variable and restart the app.")
+        elif username == expected_user and password == expected_password:
+            st.success("Login successful! Redirecting...")
+            with st.spinner("Preparing your dashboard..."):
+                time.sleep(1)
+            st.session_state.logged_in = True
+            st.rerun()
         else:
-            # The username is correct. Please check the password.
-            if password == "785079":
-                st.success("Login successful! Redirecting...")
-                with st.spinner("Preparing your dashboard..."):
-                    time.sleep(2)
-                st.session_state.logged_in = True
-                st.rerun()
-            else:
-                # The username is correct, but the password is wrong.
-                st.error("❌ The password is incorrect.")
-                st.info("💡 **Hint:** Your password is your student ID.")
+            # Do not reveal which of the two fields was wrong.
+            st.error("❌ Incorrect username or password.")
             
     # --- Add a "forgot password" section. ---
     st.markdown("---")
@@ -359,7 +355,7 @@ def main_app():
             )
         except Exception as e:
             st.error(f"Could not generate PDF: {e}")
-            st.info("Please ensure 'fpdf' library is installed (`pip install fpdf`).")
+            st.info("Please ensure the 'fpdf2' library is installed (`pip install fpdf2`).")
 
     elif page == "System Information":
         st.title("🖥️ System Information")

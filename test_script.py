@@ -23,7 +23,7 @@ def run_system_test():
 
     log_and_print("🔍 Running Full System Test...", report_file)
 
-    # Set default values ​​for test results.ดสอบ
+    # Set default values ​​for test results.
     test_passed = True
     total_records = 0
     missing_values_summary = {}
